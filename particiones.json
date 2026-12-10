@@ -1,0 +1,43 @@
+{
+  "train": [
+    "V014",
+    "V017",
+    "V018",
+    "V019",
+    "V020",
+    "V023",
+    "V024",
+    "V025"
+  ],
+  "validation": [
+    "V015",
+    "V016",
+    "V021"
+  ],
+  "test": [
+    "V012",
+    "V013",
+    "V022"
+  ],
+  "semilla": 42,
+  "unidad": "beam_id",
+  "conteos": {
+    "train": {
+      "vigas": 8,
+      "filas": 40
+    },
+    "validation": {
+      "vigas": 3,
+      "filas": 13
+    },
+    "test": {
+      "vigas": 3,
+      "filas": 14
+    }
+  },
+  "intersecciones": {
+    "train_validation": [],
+    "train_test": [],
+    "validation_test": []
+  }
+}

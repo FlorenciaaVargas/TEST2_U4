@@ -1,0 +1,16 @@
+\section{Objetivo y procedimiento}
+Se auditó el archivo \texttt{datos\_calidad\_test09.csv}, de origen sintético analítico con cortante según su columna de procedencia \cite{curso}. El script Python registra los defectos sobre el archivo original, conserva su huella SHA-256 y genera los archivos limpios y de trazabilidad. No se imputaron datos ni se ejecutaron simulaciones.
+\section{Diagnóstico y tratamiento}
+\begin{center}
+\begin{tabular}{lrr}\toprule Indicador & Antes & Después\\\midrule
+Filas &71&67\\ Vigas distintas&14&14\\ Faltantes (celdas y filas)&2&0\\ Duplicados excedentes&1&0\\ Geometrías no positivas&1&0\\ Deflexiones en m&7&0\\ Deflexiones en mm&64&67\\\bottomrule\end{tabular}
+\end{center}
+Se excluyeron las filas de datos 6 (V013/C01, falta $E$), 17 (V015/C02, falta $P$), 25 (V016/C05, $b=-0.25$ m) y 71 (V013/C03, duplicado exacto de la fila 8). La numeración comienza en 1 sin contar la cabecera. Se conservó la primera copia exacta y se exigió $L,b,h>0$. No se corrigió el ancho mediante valor absoluto ni se estimaron los faltantes, pues ello supondría introducir información no verificada. Se conservaron 67/71 filas (94,37\%).
+
+La unidad declarada determina la conversión: $\delta_{mm}=1000\delta$ si está en m y $\delta_{mm}=\delta$ si está en mm. Se rechazarían unidades desconocidas; no se encontraron. Por ejemplo, V012/C01 pasa de 0,000134946 m a 0,134946 mm. Las siete conversiones se registran individualmente en el JSON. La salida contiene una sola columna de deflexión, \texttt{delta\_mm}; las demás magnitudes mantienen sus unidades originales.
+\section{Partición por estructura}
+Se mezclaron los 14 identificadores ordenados mediante semilla 42 y se asignaron aproximadamente 60/20/20 por viga. El código verifica intersecciones vacías y cobertura total.
+\begin{center}\begin{tabular}{lrr}\toprule Subconjunto&Vigas&Filas\\\midrule Train&8&40\\ Validation&3&13\\ Test&3&14\\\bottomrule\end{tabular}\end{center}
+Cada viga constituye la unidad de agrupación: sus casos comparten geometría y propiedades. Separar filas al azar permitiría dependencia cruzada. Si se aplica escalamiento, sus parámetros deben ajustarse únicamente con train y reutilizarse sin reajuste en validation y test, para evitar fuga de información \cite{sklearn}. No se aplicó escalamiento ni se entrenó un modelo.
+\section{Límites y declaración de IA}
+Los datos permiten comprobar la limpieza y la separación por viga, pero no validar comportamiento experimental, resultados MAPDL/ANSYS ni generalización a estructuras reales. Tres vigas en cada subconjunto de evaluación implican alta incertidumbre. Se utilizó ChatGPT como herramienta de apoyo en el desarrollo del código Python y la organización de los resultados. Los resultados numéricos se obtuvieron mediante la ejecución del código sobre el CSV proporcionado. El estudiante debe revisar y reproducir los resultados antes de entregar.

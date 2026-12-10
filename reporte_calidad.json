@@ -1,0 +1,190 @@
+{
+  "sha256_original": "8a301d73967061b6d7393f9bc1d10fa986dfdebd2e9d3169d63e5454cef0c604",
+  "filas_originales": 71,
+  "filas_finales": 67,
+  "vigas_originales": 14,
+  "vigas_finales": 14,
+  "faltantes_por_columna": {
+    "beam_id": 0,
+    "case_id": 0,
+    "L_m": 0,
+    "b_m": 0,
+    "h_m": 0,
+    "E_Pa": 1,
+    "P_N": 1,
+    "nu": 0,
+    "delta_valor": 0,
+    "origen": 0,
+    "unidad_delta": 0
+  },
+  "unidades_originales": {
+    "mm": 64,
+    "m": 7
+  },
+  "diagnostico": {
+    "faltantes": {
+      "conteo": 2,
+      "filas": [
+        {
+          "fila_datos": 6,
+          "linea_csv": 7,
+          "beam_id": "V013",
+          "case_id": "C01"
+        },
+        {
+          "fila_datos": 17,
+          "linea_csv": 18,
+          "beam_id": "V015",
+          "case_id": "C02"
+        }
+      ]
+    },
+    "duplicados": {
+      "conteo": 1,
+      "filas": [
+        {
+          "fila_datos": 71,
+          "linea_csv": 72,
+          "beam_id": "V013",
+          "case_id": "C03"
+        }
+      ]
+    },
+    "geometria_invalida": {
+      "conteo": 1,
+      "filas": [
+        {
+          "fila_datos": 25,
+          "linea_csv": 26,
+          "beam_id": "V016",
+          "case_id": "C05"
+        }
+      ]
+    },
+    "unidad_invalida": {
+      "conteo": 0,
+      "filas": []
+    }
+  },
+  "filas_rechazadas": 4,
+  "detalle_rechazos": [
+    {
+      "fila_datos": 6,
+      "linea_csv": 7,
+      "beam_id": "V013",
+      "case_id": "C01",
+      "motivos": [
+        "faltantes"
+      ]
+    },
+    {
+      "fila_datos": 17,
+      "linea_csv": 18,
+      "beam_id": "V015",
+      "case_id": "C02",
+      "motivos": [
+        "faltantes"
+      ]
+    },
+    {
+      "fila_datos": 25,
+      "linea_csv": 26,
+      "beam_id": "V016",
+      "case_id": "C05",
+      "motivos": [
+        "geometria_invalida"
+      ]
+    },
+    {
+      "fila_datos": 71,
+      "linea_csv": 72,
+      "beam_id": "V013",
+      "case_id": "C03",
+      "motivos": [
+        "duplicados"
+      ]
+    }
+  ],
+  "unidades_reconvertidas": 7,
+  "conversiones": [
+    {
+      "fila_datos": 1,
+      "linea_csv": 2,
+      "beam_id": "V012",
+      "case_id": "C01",
+      "valor_original": 0.000134946,
+      "delta_mm": 0.13494599999999998
+    },
+    {
+      "fila_datos": 12,
+      "linea_csv": 13,
+      "beam_id": "V014",
+      "case_id": "C02",
+      "valor_original": 0.000856275,
+      "delta_mm": 0.856275
+    },
+    {
+      "fila_datos": 23,
+      "linea_csv": 24,
+      "beam_id": "V016",
+      "case_id": "C03",
+      "valor_original": 0.002540405,
+      "delta_mm": 2.540405
+    },
+    {
+      "fila_datos": 34,
+      "linea_csv": 35,
+      "beam_id": "V018",
+      "case_id": "C04",
+      "valor_original": 0.00095635,
+      "delta_mm": 0.95635
+    },
+    {
+      "fila_datos": 45,
+      "linea_csv": 46,
+      "beam_id": "V020",
+      "case_id": "C05",
+      "valor_original": 0.00048766,
+      "delta_mm": 0.48766
+    },
+    {
+      "fila_datos": 56,
+      "linea_csv": 57,
+      "beam_id": "V023",
+      "case_id": "C01",
+      "valor_original": 0.000124204,
+      "delta_mm": 0.124204
+    },
+    {
+      "fila_datos": 67,
+      "linea_csv": 68,
+      "beam_id": "V025",
+      "case_id": "C02",
+      "valor_original": 0.000302765,
+      "delta_mm": 0.30276499999999995
+    }
+  ],
+  "despues": {
+    "faltantes": 0,
+    "duplicados": 0,
+    "geometria_invalida": 0,
+    "unidades": {
+      "mm": 67
+    }
+  },
+  "politica": {
+    "faltantes": "Excluir fila completa; sin imputación",
+    "duplicados": "Conservar primera copia exacta",
+    "geometria": "Excluir dimensiones no positivas",
+    "unidad": "m x 1000; mm x 1; desconocida se excluye"
+  },
+  "unidades_salida": {
+    "L_m": "m",
+    "b_m": "m",
+    "h_m": "m",
+    "E_Pa": "Pa",
+    "P_N": "N",
+    "nu": "adimensional",
+    "delta_mm": "mm"
+  }
+}
